@@ -10,4 +10,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "variora-memo-db"
-database_id = "YOUR_D1_DATABASE_ID_HERE"
+database_id = "bd953a4a-f1c0-4be7-8dcd-8e5e3d26a582"
