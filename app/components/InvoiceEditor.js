@@ -258,7 +258,7 @@ export default function InvoiceEditor({
                     {brand.subline}
                   </p>
                   <p className="mt-1 text-[11px] leading-snug text-slate-600">
-                    {COMPANY_INFO.address.replace(/^Flat No\.?\s*302,\s*/i, "")} | <span className="whitespace-nowrap">{COMPANY_INFO.phone}</span>
+                    {brand.address || COMPANY_INFO.address.replace(/^Flat No\.?\s*302,\s*/i, "")} | <span className="whitespace-nowrap">{COMPANY_INFO.phone}</span>
                   </p>
                 </div>
               </div>
