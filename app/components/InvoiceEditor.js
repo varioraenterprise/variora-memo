@@ -254,7 +254,7 @@ export default function InvoiceEditor({
                       {brand.tagline}
                     </p>
                   )}
-                  <p className={`text-xs ${brand.key !== "VE" ? "italic" : ""} ${brand.tagline ? "font-medium text-slate-600" : "font-bold uppercase tracking-wider text-amber-700"}`}>
+                  <p className={`text-xs ${brand.key !== "VE" ? "" : ""} ${brand.tagline ? "font-medium text-slate-600" : "font-bold uppercase tracking-wider text-amber-700"}`}>
                     {brand.subline}
                   </p>
                   <p className="mt-1 text-[11px] leading-snug text-slate-600">
