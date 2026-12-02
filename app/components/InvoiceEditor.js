@@ -254,11 +254,11 @@ export default function InvoiceEditor({
                       {brand.tagline}
                     </p>
                   )}
-                  <p className={`text-xs ${brand.key !== "VE" ? "italic" : ""} ${brand.tagline ? "font-medium text-slate-600" : "font-bold uppercase tracking-wider text-amber-700"}`}>
+                  <p className={`text-xs ${brand.key === "VT" ? "italic" : ""} ${brand.tagline ? "font-medium text-slate-600" : "font-bold uppercase tracking-wider text-amber-700"}`}>
                     {brand.subline}
                   </p>
                   <p className="mt-1 text-[11px] leading-snug text-slate-600">
-                    {COMPANY_INFO.address.replace(/^Flat No\.?\s*302,\s*/i, "")} | <span className="whitespace-nowrap">{COMPANY_INFO.phone}</span>
+                    {brand.address || COMPANY_INFO.address.replace(/^Flat No\.?\s*302,\s*/i, "")} | <span className="whitespace-nowrap">{COMPANY_INFO.phone}</span>
                   </p>
                 </div>
               </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "variora-memo-v2";
+const CACHE_NAME = "variora-memo-v1796237475139";
 const STATIC_ASSETS = [
   "/",
   "/manifest.json",
