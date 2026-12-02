@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "npx @opennextjs/cloudflare build && npx wrangler deploy && git add . && (git diff --cached --quiet || git commit -m \"Deploy update\") && git push origin main"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",
