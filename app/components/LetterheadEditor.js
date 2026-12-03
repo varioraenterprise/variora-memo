@@ -342,7 +342,7 @@ export default function LetterheadEditor({
 
       {/* A4 Official Sheet */}
       <div className="mx-auto mt-6 px-3 print:mt-0 print:px-0">
-        <div className="print-sheet-a4 relative mx-auto flex min-h-[270mm] max-w-[210mm] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm print:py-[5mm] print:px-[4mm]">
+        <div className="print-sheet-a4 relative mx-auto flex min-h-[270mm] max-w-[210mm] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           {/* Top Executive Decorative Border Bar */}
           <div className="w-full">
             <div className="flex h-2.5 w-full">
