@@ -17,6 +17,7 @@ import {
   AlignJustify,
   Table,
   FileSpreadsheet,
+  Type,
 } from "lucide-react";
 
 const LETTER_TEMPLATES = {
@@ -36,6 +37,26 @@ const LETTER_TEMPLATES = {
     body: "Dear Sir/Madam,<br><br>In reference to your requirement, <b>Variora Enterprise</b> is pleased to submit our competitive proposal for the supply and installation of the requested items.<br><br>We assure you of genuine products, standard manufacturer warranty, and prompt after-sales support.<br><br>Sincerely,",
   },
 };
+
+const FONT_FAMILIES = [
+  { label: "Default (Modern)", value: "inherit" },
+  { label: "Aptos", value: "'Aptos', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" },
+  { label: "Times New Roman", value: "'Times New Roman', Times, serif" },
+  { label: "Arial", value: "Arial, Helvetica, sans-serif" },
+  { label: "Calibri", value: "Calibri, 'Segoe UI', sans-serif" },
+];
+
+const FONT_SIZES = [
+  { label: "11px (Small)", value: "11px" },
+  { label: "12px", value: "12px" },
+  { label: "13px", value: "13px" },
+  { label: "14px (Normal)", value: "14px" },
+  { label: "15px", value: "15px" },
+  { label: "16px (Medium)", value: "16px" },
+  { label: "18px (Large)", value: "18px" },
+  { label: "20px (Heading)", value: "20px" },
+  { label: "24px (Title)", value: "24px" },
+];
 
 export default function LetterheadEditor({
   initialRecord,
@@ -64,6 +85,8 @@ export default function LetterheadEditor({
     initialRecord?.letter_body ??
       (initialIsQuotation ? "" : LETTER_TEMPLATES.general.body)
   );
+  const [baseFontFamily, setBaseFontFamily] = useState("inherit");
+  const [baseFontSize, setBaseFontSize] = useState("14px");
   const [showWatermark, setShowWatermark] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -112,6 +135,53 @@ export default function LetterheadEditor({
     document.execCommand(command, false, null);
     if (editorRef.current) {
       setBodyHtml(editorRef.current.innerHTML);
+    }
+  };
+
+  const applyFontFamily = (fontVal) => {
+    if (!fontVal) return;
+    const selection = window.getSelection();
+    const hasSelectedText =
+      selection &&
+      selection.rangeCount > 0 &&
+      !selection.isCollapsed &&
+      editorRef.current &&
+      editorRef.current.contains(selection.anchorNode);
+
+    if (hasSelectedText) {
+      document.execCommand("fontName", false, fontVal);
+      if (editorRef.current) {
+        setBodyHtml(editorRef.current.innerHTML);
+      }
+    } else {
+      setBaseFontFamily(fontVal);
+    }
+  };
+
+  const applyFontSize = (sizePx) => {
+    if (!sizePx) return;
+    const selection = window.getSelection();
+    const hasSelectedText =
+      selection &&
+      selection.rangeCount > 0 &&
+      !selection.isCollapsed &&
+      editorRef.current &&
+      editorRef.current.contains(selection.anchorNode);
+
+    if (hasSelectedText) {
+      document.execCommand("fontSize", false, "7");
+      if (editorRef.current) {
+        const fontTags = editorRef.current.querySelectorAll('font[size="7"]');
+        fontTags.forEach((tag) => {
+          const span = document.createElement("span");
+          span.style.fontSize = sizePx;
+          span.innerHTML = tag.innerHTML;
+          tag.replaceWith(span);
+        });
+        setBodyHtml(editorRef.current.innerHTML);
+      }
+    } else {
+      setBaseFontSize(sizePx);
     }
   };
 
@@ -393,6 +463,41 @@ export default function LetterheadEditor({
 
             {/* Rich Text Formatting Toolbar (Hidden on Print) */}
             <div className="no-print relative mt-4 flex flex-wrap items-center gap-1 rounded-t-lg border border-b-0 border-slate-200 bg-slate-50 px-2 py-1">
+              {/* Official Font Family Selector */}
+              <div className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs font-semibold text-slate-700">
+                <select
+                  value={baseFontFamily}
+                  onChange={(e) => applyFontFamily(e.target.value)}
+                  title="Font Family (Select text to change specific words, or change overall document font)"
+                  className="bg-transparent text-[11px] font-bold text-slate-800 focus:outline-none cursor-pointer"
+                >
+                  {FONT_FAMILIES.map((ff) => (
+                    <option key={ff.label} value={ff.value}>
+                      {ff.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Font Size Selector */}
+              <div className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs font-semibold text-slate-700">
+                <Type className="h-3 w-3 text-slate-500" />
+                <select
+                  value={baseFontSize}
+                  onChange={(e) => applyFontSize(e.target.value)}
+                  title="Font Size (Select text to resize specific words, or change overall size)"
+                  className="bg-transparent text-[11px] font-bold text-slate-800 focus:outline-none cursor-pointer"
+                >
+                  {FONT_SIZES.map((fs) => (
+                    <option key={fs.value} value={fs.value}>
+                      {fs.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mx-1 h-4 w-[1px] bg-slate-300" />
+
               <button
                 type="button"
                 onMouseDown={(e) => {
@@ -532,13 +637,14 @@ export default function LetterheadEditor({
               )}
             </div>
 
-            {/* Normal Rich Text Body (Blank & Spacious in Quotation Mode) */}
+            {/* Normal Rich Text Body */}
             <div
               ref={editorRef}
               contentEditable
               suppressContentEditableWarning
+              style={{ fontSize: baseFontSize, fontFamily: baseFontFamily }}
               onInput={(e) => setBodyHtml(e.currentTarget.innerHTML)}
-              className={`rich-editor-area w-full rounded-b-lg border border-slate-200/90 bg-transparent p-2.5 text-sm leading-relaxed text-slate-800 focus:outline-none ${
+              className={`rich-editor-area w-full rounded-b-lg border border-slate-200/90 bg-transparent p-2.5 leading-relaxed text-slate-800 focus:outline-none ${
                 editorMode === "quotation" ? "min-h-[430px]" : "min-h-[260px]"
               }`}
             />
