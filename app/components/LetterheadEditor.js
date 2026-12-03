@@ -422,11 +422,7 @@ export default function LetterheadEditor({
                 />
               </div>
 
-              {editorMode === "quotation" && (
-                <span className="rounded bg-slate-900 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-widest text-white">
-                  QUOTATION
-                </span>
-              )}
+              
 
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">Date:</span>
