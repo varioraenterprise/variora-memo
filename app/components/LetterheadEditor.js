@@ -341,7 +341,7 @@ export default function LetterheadEditor({
       </div>
 
       {/* A4 Official Sheet */}
-      <div className="mx-auto mt-6 px-3">
+      <div className="mx-auto mt-6 px-3 print:mt-0 print:px-0">
         <div className="print-sheet-a4 relative mx-auto flex min-h-[270mm] max-w-[210mm] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm print:py-[5mm] print:px-[4mm]">
           {/* Top Executive Decorative Border Bar */}
           <div className="w-full">
@@ -377,7 +377,7 @@ export default function LetterheadEditor({
           )}
 
           {/* Main Sheet Content */}
-          <div className="relative z-10 flex-1 px-8 py-6 sm:px-11 sm:py-7">
+          <div className="relative z-10 flex-1 px-8 py-6 sm:px-11 sm:py-7 print:py-3 print:px-8">
             {/* Header */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-900 pb-3.5">
               <div className="flex items-center gap-4">
@@ -646,7 +646,7 @@ export default function LetterheadEditor({
             />
 
             {/* Signature Block */}
-            <div className="mt-10 flex justify-end">
+            <div className="mt-10 flex justify-end print:mt-4">
               <div className="w-60 text-center">
                 <div className="h-10" />
                 <div className="border-t-2 border-slate-900 pt-1.5">
@@ -663,7 +663,7 @@ export default function LetterheadEditor({
 
           {/* Bottom Official Footer & Accent Strip */}
           <div className="relative z-10">
-            <div className="mx-8 sm:mx-11 mb-3.5 border-t-2 border-slate-900 pt-2 text-center text-[11px] leading-5 text-slate-600">
+            <div className="mx-8 sm:mx-11 mb-3.5 border-t-2 border-slate-900 pt-2 print:mx-8 print:mb-1.5 print:pt-1.5 text-center text-[11px] leading-5 text-slate-600">
               <p className="font-bold text-slate-800">
                 {COMPANY_INFO.address} | Phone: {COMPANY_INFO.phone}
               </p>
