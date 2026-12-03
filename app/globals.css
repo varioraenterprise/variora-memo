@@ -3,13 +3,13 @@
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm;
+    margin: 0;
   }
 
   html,
   body {
-    width: 100% !important;
-    height: auto !important;
+    width: 210mm !important;
+    height: 297mm !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -26,10 +26,10 @@
   /* প্রিন্টের সময় বাইরের মার্জিন, প্যাডিং ও min-h-screen বন্ধ করবে */
   .min-h-screen,
   .mt-6,
-  .pb-12 {
+  .pb-12,
+  .px-3 {
     min-height: 0 !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
@@ -47,36 +47,42 @@
     padding-right: 0 !important;
   }
 
+  /* ডেট ইনপুটের ক্যালেন্ডার আইকন প্রিন্টে লুকানোর জন্য */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  /* ফুল A4 পেজ ফিট (কোনো গ্যাপ বা বর্ডার ছাড়া) */
   .print-sheet-a4 {
-    width: 100% !important;
-    max-width: 194mm !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
     min-height: 0 !important;
-    height: 274mm !important;
-    max-height: 274mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
     overflow: hidden !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
+    margin: 0 !important;
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 8px !important;
+    border: none !important;
+    border-radius: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
   }
 
   .print-sheet-a5 {
-    width: 100% !important;
-    max-width: 132mm !important;
+    width: 148mm !important;
+    max-width: 148mm !important;
     min-height: 0 !important;
-    height: 190mm !important;
-    max-height: 190mm !important;
+    height: 210mm !important;
+    max-height: 210mm !important;
     overflow: hidden !important;
-    margin: 0 auto !important;
+    margin: 0 !important;
     padding: 6mm !important;
     font-size: 11px !important;
     box-shadow: none !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 6px !important;
+    border: none !important;
+    border-radius: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
