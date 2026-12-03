@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import { BRANDS, COMPANY_INFO } from "@/lib/brands";
 import {
   ArrowLeft,
@@ -143,6 +143,15 @@ export default function LetterheadEditor({
   const [saving, setSaving] = useState(false);
 
   const editorRef = useRef(null);
+  const isInitialized = useRef(false);
+
+  // শুধু প্রথমবার লোড হওয়ার সময় এডিটরে লেখা বসাবে, যাতে টাইপ করার সময় কার্সর না লাফায়
+  useEffect(() => {
+    if (editorRef.current && !isInitialized.current) {
+      editorRef.current.innerHTML = bodyHtml;
+      isInitialized.current = true;
+    }
+  }, [bodyHtml]);
 
   const grandTotal = useMemo(() => {
     return items.reduce(
@@ -467,13 +476,12 @@ export default function LetterheadEditor({
               </span>
             </div>
 
-            {/* Rich Text Body Editor */}
+            {/* Rich Text Body Editor (Fixed Cursor Jump) */}
             <div
               ref={editorRef}
               contentEditable
               suppressContentEditableWarning
               onInput={(e) => setBodyHtml(e.currentTarget.innerHTML)}
-              dangerouslySetInnerHTML={{ __html: bodyHtml }}
               className={`rich-editor-area w-full rounded-b-lg border border-slate-200/90 bg-transparent p-2.5 text-sm leading-relaxed text-slate-800 focus:outline-none ${
                 editorMode === "quotation" ? "min-h-[85px]" : "min-h-[260px]"
               }`}
