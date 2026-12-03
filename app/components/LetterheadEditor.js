@@ -67,7 +67,6 @@ export default function LetterheadEditor({
   const [showWatermark, setShowWatermark] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  // Table Picker Popup State
   const [showTablePicker, setShowTablePicker] = useState(false);
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(3);
@@ -87,7 +86,6 @@ export default function LetterheadEditor({
     const currentText = editorRef.current ? editorRef.current.innerHTML : bodyHtml;
 
     if (newMode === "quotation") {
-      // Letter-এর ডিফল্ট টেমপ্লেট থাকলে Quotation-এ এসে তা খালি করে ব্ল্যাংক করে দেবে
       const isDefaultLetter = Object.values(LETTER_TEMPLATES).some(
         (t) => t.body === currentText
       );
@@ -96,7 +94,6 @@ export default function LetterheadEditor({
         if (editorRef.current) editorRef.current.innerHTML = "";
       }
     } else if (newMode === "letter") {
-      // Quotation একদম খালি থাকলে Letter-এ ফিরে গেলে ডিফল্ট ফরম্যাট বসাবে
       if (!currentText || currentText === "<br>") {
         setBodyHtml(LETTER_TEMPLATES.general.body);
         if (editorRef.current) {
@@ -122,19 +119,26 @@ export default function LetterheadEditor({
     const rCount = Math.max(1, Math.min(25, Number(tableRows) || 3));
     const cCount = Math.max(1, Math.min(10, Number(tableCols) || 3));
 
-    let html = `<table class="editor-custom-table"><thead><tr>`;
+    const tableStyle =
+      "width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; table-layout: fixed;";
+    const thStyle =
+      "background-color: #0f172a; color: #ffffff; font-weight: 700; text-align: left; padding: 6px 8px; border: 1px solid #0f172a;";
+    const tdStyle =
+      "padding: 6px 8px; border: 1px solid #cbd5e1; color: #0f172a; vertical-align: top; word-wrap: break-word;";
+
+    let html = `<table style="${tableStyle}"><thead><tr>`;
     for (let c = 0; c < cCount; c++) {
-      html += `<th>Header ${c + 1}</th>`;
+      html += `<th style="${thStyle}">Header ${c + 1}</th>`;
     }
     html += `</tr></thead><tbody>`;
     for (let r = 0; r < rCount - 1; r++) {
       html += `<tr>`;
       for (let c = 0; c < cCount; c++) {
-        html += `<td>&nbsp;</td>`;
+        html += `<td style="${tdStyle}"><br></td>`;
       }
       html += `</tr>`;
     }
-    html += `</tbody></table><p><br></p>`;
+    html += `</tbody></table><div><br></div>`;
 
     if (editorRef.current) {
       editorRef.current.focus();
@@ -366,30 +370,29 @@ export default function LetterheadEditor({
             </div>
 
             {/* Recipient & Subject (Shown ONLY in Letter Mode) */}
-{editorMode === "letter" && (
-  <div className="mt-4 mb-5 space-y-3">
-    <textarea
-      rows={3}
-      placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
-      value={recipient}
-      onChange={(e) => setRecipient(e.target.value)}
-      className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
-    />
-    <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
-      <span className="text-sm font-black text-slate-900">Subject:</span>
-      <input
-        placeholder="Enter letter or application subject..."
-        value={subject}
-        onChange={(e) => setSubject(e.target.value)}
-        className="flex-1 rounded-lg border border-slate-200/90 bg-transparent px-2 py-1 text-sm font-bold text-slate-900"
-      />
-    </div>
-  </div>
-)}
+            {editorMode === "letter" && (
+              <div className="mt-4 mb-5 space-y-3">
+                <textarea
+                  rows={3}
+                  placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
+                  value={recipient}
+                  onChange={(e) => setRecipient(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
+                />
+                <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
+                  <span className="text-sm font-black text-slate-900">Subject:</span>
+                  <input
+                    placeholder="Enter letter or application subject..."
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="flex-1 rounded-lg border border-slate-200/90 bg-transparent px-2 py-1 text-sm font-bold text-slate-900"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Rich Text Formatting Toolbar (Hidden on Print) */}
             <div className="no-print relative mt-4 flex flex-wrap items-center gap-1 rounded-t-lg border border-b-0 border-slate-200 bg-slate-50 px-2 py-1">
-              {/* Text Style */}
               <button
                 type="button"
                 onMouseDown={(e) => {
@@ -426,7 +429,6 @@ export default function LetterheadEditor({
 
               <div className="mx-1 h-4 w-[1px] bg-slate-300" />
 
-              {/* Alignment: Left, Center, Right, Justify */}
               <button
                 type="button"
                 onMouseDown={(e) => {
@@ -474,7 +476,6 @@ export default function LetterheadEditor({
 
               <div className="mx-1 h-4 w-[1px] bg-slate-300" />
 
-              {/* Bullet List */}
               <button
                 type="button"
                 onMouseDown={(e) => {
@@ -487,7 +488,6 @@ export default function LetterheadEditor({
                 <List className="h-3.5 w-3.5" />
               </button>
 
-              {/* Insert Custom Table */}
               <button
                 type="button"
                 onClick={() => setShowTablePicker((prev) => !prev)}
@@ -538,11 +538,6 @@ export default function LetterheadEditor({
               contentEditable
               suppressContentEditableWarning
               onInput={(e) => setBodyHtml(e.currentTarget.innerHTML)}
-              data-placeholder={
-                editorMode === "quotation"
-                  ? "Write your quotation details or click 'Insert Table' above..."
-                  : ""
-              }
               className={`rich-editor-area w-full rounded-b-lg border border-slate-200/90 bg-transparent p-2.5 text-sm leading-relaxed text-slate-800 focus:outline-none ${
                 editorMode === "quotation" ? "min-h-[430px]" : "min-h-[260px]"
               }`}
