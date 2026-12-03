@@ -220,9 +220,9 @@ export default function InvoiceEditor({
         </div>
       </div>
 
-      <div className="mx-auto mt-6 px-3">
+      <div className="mx-auto mt-6 px-3 print:mt-0 print:px-0">
         <div
-          className={`mx-auto flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm ${
+          className={`mx-auto flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 print:p-[12mm] shadow-sm ${
             paperSize === "A5"
               ? "max-w-[148mm] min-h-[190mm] print-sheet-a5"
               : "max-w-[210mm] min-h-[265mm] print-sheet-a4"
