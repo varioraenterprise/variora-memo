@@ -88,3 +88,19 @@
     justify-content: space-between !important;
   }
 }
+
+/* Rich Text Editor List Styling */
+.rich-editor-area ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin: 0.4rem 0;
+}
+
+@media print {
+  .rich-editor-area {
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    min-height: 0 !important;
+  }
+}
