@@ -366,26 +366,26 @@ export default function LetterheadEditor({
             </div>
 
             {/* Recipient & Subject (Shown ONLY in Letter Mode) */}
-            {editorMode === "letter" && (
-              <div className="mt-4 space-y-2.5">
-                <textarea
-                  rows={3}
-                  placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
-                  value={recipient}
-                  onChange={(e) => setRecipient(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
-                />
-                <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
-                  <span className="text-sm font-black text-slate-900">Subject:</span>
-                  <input
-                    placeholder="Enter letter or application subject..."
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    className="flex-1 rounded-lg border border-slate-200/90 bg-transparent px-2 py-1 text-sm font-bold text-slate-900"
-                  />
-                </div>
-              </div>
-            )}
+{editorMode === "letter" && (
+  <div className="mt-4 mb-5 space-y-3">
+    <textarea
+      rows={3}
+      placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
+      value={recipient}
+      onChange={(e) => setRecipient(e.target.value)}
+      className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
+    />
+    <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
+      <span className="text-sm font-black text-slate-900">Subject:</span>
+      <input
+        placeholder="Enter letter or application subject..."
+        value={subject}
+        onChange={(e) => setSubject(e.target.value)}
+        className="flex-1 rounded-lg border border-slate-200/90 bg-transparent px-2 py-1 text-sm font-bold text-slate-900"
+      />
+    </div>
+  </div>
+)}
 
             {/* Rich Text Formatting Toolbar (Hidden on Print) */}
             <div className="no-print relative mt-4 flex flex-wrap items-center gap-1 rounded-t-lg border border-b-0 border-slate-200 bg-slate-50 px-2 py-1">
