@@ -6,6 +6,9 @@
     margin: 0 !important;
   }
   html, body {
+    height: 278mm !important;
+    max-height: 278mm !important;
+    overflow: hidden !important;
     width: 210mm !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -21,9 +24,9 @@
     box-sizing: border-box !important;
     width: 210mm !important;
     max-width: 210mm !important;
-    height: 296mm !important;
-    min-height: 296mm !important;
-    max-height: 296mm !important;
+    height: 278mm !important;
+    min-height: 278mm !important;
+    max-height: 278mm !important;
     margin: 0 auto !important;
     border: none !important;
     border-radius: 0 !important;
