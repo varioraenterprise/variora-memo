@@ -344,7 +344,7 @@ export default function LetterheadEditor({
       <div className="mx-auto mt-6 px-3 print:mt-0 print:px-0">
         <div className="print-sheet-a4 relative mx-auto flex min-h-[270mm] max-w-[210mm] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           {/* Top Executive Decorative Border Bar */}
-          <div className="w-full">
+          <div className="w-full print:hidden">
             <div className="flex h-2.5 w-full">
               <div className="w-2/3 bg-slate-900" />
               <div className="w-1/3 bg-amber-600" />
@@ -379,7 +379,7 @@ export default function LetterheadEditor({
           {/* Main Sheet Content */}
           <div className="relative z-10 flex-1 px-8 py-6 sm:px-11 sm:py-7 print:py-3 print:px-8">
             {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-900 pb-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-slate-900 pb-3.5 print:hidden">
               <div className="flex items-center gap-4">
                 <img
                   src={BRANDS.LETTERHEAD.logo}
@@ -412,7 +412,7 @@ export default function LetterheadEditor({
             </div>
 
             {/* Ref & Date Strip (Used in both Letter & Quotation) */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50/90 px-3.5 py-1.5 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700">
+            <div className="print:mt-[36mm] mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50/90 px-3.5 py-1.5 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700">
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">Ref:</span>
                 <input
@@ -662,7 +662,7 @@ export default function LetterheadEditor({
           </div>
 
           {/* Bottom Official Footer & Accent Strip */}
-          <div className="relative z-10">
+          <div className="relative z-10 print:invisible">
             <div className="mx-8 sm:mx-11 mb-3.5 border-t-2 border-slate-900 pt-2 print:mx-8 print:mb-1.5 print:pt-1.5 text-center text-[11px] leading-5 text-slate-600">
               <p className="font-bold text-slate-800 text-[9.5px] tracking-tight">
                 {COMPANY_INFO.address} | <span className="whitespace-nowrap">Phone: {COMPANY_INFO.phone}</span>
