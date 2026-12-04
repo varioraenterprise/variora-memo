@@ -21,11 +21,16 @@
     display: none !important;
   }
 
+  .min-h-screen {
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
   .print-sheet-a4 {
     box-sizing: border-box !important;
     width: 210mm !important;
     max-width: 210mm !important;
-    min-height: 280mm !important;
+    min-height: 270mm !important;
     height: auto !important;
     margin: 0 auto !important;
     border: none !important;
@@ -37,7 +42,7 @@
     box-sizing: border-box !important;
     width: 148mm !important;
     max-width: 148mm !important;
-    min-height: 200mm !important;
+    min-height: 195mm !important;
     height: auto !important;
     margin: 0 auto !important;
     border: none !important;
