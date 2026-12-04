@@ -664,8 +664,8 @@ export default function LetterheadEditor({
           {/* Bottom Official Footer & Accent Strip */}
           <div className="relative z-10 print:invisible">
             <div className="mx-8 sm:mx-11 mb-3.5 border-t-2 border-slate-900 pt-2 print:mx-8 print:mb-1.5 print:pt-1.5 text-center text-[11px] leading-5 text-slate-600">
-              <p className="font-bold text-slate-800">
-                {COMPANY_INFO.address} | Phone: {COMPANY_INFO.phone}
+              <p className="font-bold text-slate-800 text-[9.5px] tracking-tight">
+                {COMPANY_INFO.address} | <span className="whitespace-nowrap">Phone: {COMPANY_INFO.phone}</span>
               </p>
               <p>
                 Email: {COMPANY_INFO.email} | Web: {COMPANY_INFO.website} | Trade
