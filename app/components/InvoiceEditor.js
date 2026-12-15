@@ -168,6 +168,10 @@ export default function InvoiceEditor({
         }
 
         @media print {
+          @page {
+            margin: 8mm;
+          }
+
           .no-print,
           .screen-only-box,
           input,
@@ -185,11 +189,20 @@ export default function InvoiceEditor({
           }
 
           .invoice-sheet {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
             border: none !important;
             box-shadow: none !important;
             border-radius: 0 !important;
-            padding: 8mm !important;
-            min-height: auto !important;
+            padding: 4mm !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 274mm !important;
+          }
+
+          .invoice-sheet.is-a5 {
+            min-height: 190mm !important;
           }
 
           .customer-box {
@@ -202,6 +215,7 @@ export default function InvoiceEditor({
             border: none !important;
             background: transparent !important;
             padding: 4px 0 !important;
+            max-width: 340px !important;
           }
 
           .invoice-table th {
@@ -209,6 +223,13 @@ export default function InvoiceEditor({
             color: #0f172a !important;
             border-top: 1px solid #0f172a !important;
             border-bottom: 1px solid #0f172a !important;
+          }
+
+          .bottom-section {
+            margin-top: auto !important;
+            padding-top: 12px !important;
+            break-inside: avoid;
+            page-break-inside: avoid;
           }
         }
       `}</style>
@@ -276,7 +297,7 @@ export default function InvoiceEditor({
         <div
           className={`invoice-sheet mx-auto flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm ${
             paperSize === "A5"
-              ? "max-w-[148mm] min-h-[190mm] print-sheet-a5"
+              ? "is-a5 max-w-[148mm] min-h-[190mm] print-sheet-a5"
               : "max-w-[210mm] min-h-[265mm] print-sheet-a4"
           }`}
         >
@@ -513,7 +534,7 @@ export default function InvoiceEditor({
           </div>
 
           {/* Bottom Anchored Section: Grand Total + Terms & Signatures */}
-          <div className="mt-8">
+          <div className="bottom-section mt-8">
             {!isChallan && (
               <div className="mb-3 flex justify-end">
                 <div className="total-box w-full max-w-xs rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
@@ -521,7 +542,7 @@ export default function InvoiceEditor({
                     <span>Grand Total:</span>
                     <span>৳{grandTotal.toLocaleString()}</span>
                   </div>
-                  <div className="mt-2 text-right text-xs font-medium text-slate-700">
+                  <div className="mt-1.5 text-right text-xs font-medium text-slate-700">
                     <span className="font-semibold text-slate-900">In Words:</span>{" "}
                     <span>{numberToWords(grandTotal)}</span>
                   </div>
