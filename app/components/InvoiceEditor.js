@@ -162,12 +162,53 @@ export default function InvoiceEditor({
   return (
     <div className="min-h-screen pb-12">
       <style>{`
+        .print-only-block,
+        .print-only-inline {
+          display: none;
+        }
+
         @media print {
-          input, textarea, select {
+          .no-print,
+          .screen-only-box,
+          input,
+          textarea,
+          select {
+            display: none !important;
+          }
+
+          .print-only-block {
+            display: block !important;
+          }
+
+          .print-only-inline {
+            display: inline !important;
+          }
+
+          .invoice-sheet {
+            border: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 8mm !important;
+            min-height: auto !important;
+          }
+
+          .customer-box {
             border: none !important;
             background: transparent !important;
-            box-shadow: none !important;
-            outline: none !important;
+            padding: 0 !important;
+          }
+
+          .total-box {
+            border: none !important;
+            background: transparent !important;
+            padding: 4px 0 !important;
+          }
+
+          .invoice-table th {
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-top: 1px solid #0f172a !important;
+            border-bottom: 1px solid #0f172a !important;
           }
         }
       `}</style>
@@ -231,9 +272,9 @@ export default function InvoiceEditor({
         </div>
       </div>
 
-      <div className="mx-auto mt-6 px-3 print:mt-0 print:px-0">
+      <div className="mx-auto mt-6 px-3">
         <div
-          className={`mx-auto flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 print:border-0 print:shadow-none print:rounded-none print:p-[10mm] shadow-sm ${
+          className={`invoice-sheet mx-auto flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm ${
             paperSize === "A5"
               ? "max-w-[148mm] min-h-[190mm] print-sheet-a5"
               : "max-w-[210mm] min-h-[265mm] print-sheet-a4"
@@ -284,9 +325,9 @@ export default function InvoiceEditor({
                     <input
                       value={docNumber}
                       onChange={(e) => setDocNumber(e.target.value)}
-                      className="print:hidden w-32 rounded border border-slate-200 px-1.5 py-0.5 text-right font-bold text-slate-900"
+                      className="w-32 rounded border border-slate-200 px-1.5 py-0.5 text-right font-bold text-slate-900"
                     />
-                    <span className="hidden print:inline font-bold text-slate-900">
+                    <span className="print-only-inline font-bold text-slate-900">
                       {docNumber}
                     </span>
                   </div>
@@ -296,9 +337,9 @@ export default function InvoiceEditor({
                       type="date"
                       value={docDate}
                       onChange={(e) => setDocDate(e.target.value)}
-                      className="print:hidden rounded border border-slate-200 px-1.5 py-0.5 text-right font-semibold text-slate-800"
+                      className="rounded border border-slate-200 px-1.5 py-0.5 text-right font-semibold text-slate-800"
                     />
-                    <span className="hidden print:inline font-semibold text-slate-800">
+                    <span className="print-only-inline font-semibold text-slate-800">
                       {docDate}
                     </span>
                   </div>
@@ -306,13 +347,13 @@ export default function InvoiceEditor({
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 print:border-0 print:bg-transparent print:p-0 print:mt-3">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 print:mb-1">
+            <div className="customer-box mt-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Customer Details
               </p>
 
               {/* Screen Inputs */}
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 print:hidden">
+              <div className="screen-only-box grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <input
                   placeholder="Customer / Company Name"
                   value={customerName}
@@ -334,7 +375,7 @@ export default function InvoiceEditor({
               </div>
 
               {/* Print Plain Text */}
-              <div className="hidden print:block space-y-0.5 text-xs text-slate-800 border-b border-slate-200 pb-2">
+              <div className="print-only-block space-y-0.5 text-xs text-slate-800 border-b border-slate-200 pb-2">
                 {customerName && (
                   <p className="text-sm font-bold text-slate-900">{customerName}</p>
                 )}
@@ -343,11 +384,11 @@ export default function InvoiceEditor({
               </div>
             </div>
 
-            <div className="mt-5 overflow-x-auto print:overflow-visible print:mt-3">
-              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <div className="mt-5 overflow-x-auto">
+              <table className="invoice-table w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-900 text-white print:bg-slate-100 print:text-slate-900 print:border-y print:border-slate-800">
-                    <th className="rounded-tl-lg px-2.5 py-2 w-8 print:rounded-none">#</th>
+                  <tr className="bg-slate-900 text-white">
+                    <th className="rounded-tl-lg px-2.5 py-2 w-8">#</th>
                     <th className="px-2.5 py-2">Item Description</th>
                     {brand.hasSerialWarranty && (
                       <>
@@ -359,7 +400,7 @@ export default function InvoiceEditor({
                     {!isChallan && (
                       <>
                         <th className="px-2 py-2 w-24 text-right">Unit Price (BDT)</th>
-                        <th className="rounded-tr-lg px-2.5 py-2 w-24 text-right print:rounded-none">
+                        <th className="rounded-tr-lg px-2.5 py-2 w-24 text-right">
                           Total (BDT)
                         </th>
                       </>
@@ -378,9 +419,9 @@ export default function InvoiceEditor({
                           placeholder="Product name & model"
                           value={item.name}
                           onChange={(e) => updateItem(idx, "name", e.target.value)}
-                          className="print:hidden w-full rounded border border-slate-200 px-2 py-1 text-xs sm:text-sm font-medium"
+                          className="w-full rounded border border-slate-200 px-2 py-1 text-xs sm:text-sm font-medium"
                         />
-                        <span className="hidden print:inline text-xs sm:text-sm font-medium text-slate-900">
+                        <span className="print-only-inline text-xs sm:text-sm font-medium text-slate-900">
                           {item.name}
                         </span>
                       </td>
@@ -393,9 +434,9 @@ export default function InvoiceEditor({
                               onChange={(e) =>
                                 updateItem(idx, "serial", e.target.value)
                               }
-                              className="print:hidden w-full rounded border border-slate-200 px-1.5 py-1 text-xs font-mono"
+                              className="w-full rounded border border-slate-200 px-1.5 py-1 text-xs font-mono"
                             />
-                            <span className="hidden print:inline text-xs font-mono text-slate-800">
+                            <span className="print-only-inline text-xs font-mono text-slate-800">
                               {item.serial}
                             </span>
                           </td>
@@ -406,9 +447,9 @@ export default function InvoiceEditor({
                               onChange={(e) =>
                                 updateItem(idx, "warranty", e.target.value)
                               }
-                              className="print:hidden w-full rounded border border-slate-200 px-1.5 py-1 text-xs"
+                              className="w-full rounded border border-slate-200 px-1.5 py-1 text-xs"
                             />
-                            <span className="hidden print:inline text-xs text-slate-800">
+                            <span className="print-only-inline text-xs text-slate-800">
                               {item.warranty}
                             </span>
                           </td>
@@ -420,9 +461,9 @@ export default function InvoiceEditor({
                           min="1"
                           value={item.qty}
                           onChange={(e) => updateItem(idx, "qty", e.target.value)}
-                          className="print:hidden w-12 rounded border border-slate-200 px-1 py-1 text-center text-xs sm:text-sm font-semibold"
+                          className="w-12 rounded border border-slate-200 px-1 py-1 text-center text-xs sm:text-sm font-semibold"
                         />
-                        <span className="hidden print:inline text-xs sm:text-sm font-semibold text-slate-900">
+                        <span className="print-only-inline text-xs sm:text-sm font-semibold text-slate-900">
                           {item.qty}
                         </span>
                       </td>
@@ -436,9 +477,9 @@ export default function InvoiceEditor({
                               onChange={(e) =>
                                 updateItem(idx, "price", e.target.value)
                               }
-                              className="print:hidden w-20 rounded border border-slate-200 px-1.5 py-1 text-right text-xs sm:text-sm"
+                              className="w-20 rounded border border-slate-200 px-1.5 py-1 text-right text-xs sm:text-sm"
                             />
-                            <span className="hidden print:inline text-xs sm:text-sm text-slate-900">
+                            <span className="print-only-inline text-xs sm:text-sm text-slate-900">
                               {Number(item.price || 0).toLocaleString()}
                             </span>
                           </td>
@@ -472,10 +513,10 @@ export default function InvoiceEditor({
           </div>
 
           {/* Bottom Anchored Section: Grand Total + Terms & Signatures */}
-          <div className="mt-8 print:mt-4">
+          <div className="mt-8">
             {!isChallan && (
               <div className="mb-3 flex justify-end">
-                <div className="w-full max-w-xs rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 print:border-0 print:bg-transparent print:px-0 print:py-1">
+                <div className="total-box w-full max-w-xs rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
                   <div className="flex items-center justify-between text-base font-black text-slate-900">
                     <span>Grand Total:</span>
                     <span>৳{grandTotal.toLocaleString()}</span>
@@ -488,7 +529,7 @@ export default function InvoiceEditor({
               </div>
             )}
 
-            <div className="pt-4 border-t border-slate-200 print:pt-2">
+            <div className="pt-4 border-t border-slate-200">
               <div>
                 <p className="text-[11px] font-bold uppercase text-slate-500">
                   Terms & Conditions:
@@ -497,16 +538,16 @@ export default function InvoiceEditor({
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="print:hidden mt-1 w-full rounded border border-slate-200 p-1.5 text-[11px] leading-relaxed text-slate-600"
+                  className="mt-1 w-full rounded border border-slate-200 p-1.5 text-[11px] leading-relaxed text-slate-600"
                 />
                 {notes && (
-                  <p className="hidden print:block mt-1 whitespace-pre-line text-[11px] leading-relaxed text-slate-700">
+                  <p className="print-only-block mt-1 whitespace-pre-line text-[11px] leading-relaxed text-slate-700">
                     {notes}
                   </p>
                 )}
               </div>
 
-              <div className="mt-10 print:mt-8 flex items-end justify-between text-xs font-bold text-slate-700">
+              <div className="mt-10 flex items-end justify-between text-xs font-bold text-slate-700">
                 <div className="w-40 border-t border-slate-400 pt-1.5 text-center">
                   Customer Signature
                 </div>
