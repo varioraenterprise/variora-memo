@@ -251,6 +251,41 @@ export default function LetterheadEditor({
 
   return (
     <div className="min-h-screen pb-12">
+      <style>{`
+        .print-only-block,
+        .print-only-inline {
+          display: none;
+        }
+
+        @media print {
+          * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+
+          .no-print,
+          input,
+          textarea,
+          select {
+            display: none !important;
+          }
+
+          .print-only-block {
+            display: block !important;
+          }
+
+          .print-only-inline {
+            display: inline !important;
+          }
+
+          .rich-editor-area {
+            border: none !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+          }
+        }
+      `}</style>
+
       {/* Interactive Toolbar (Hidden on Print) */}
       <div className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur px-4 py-3 shadow-sm">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2">
@@ -412,7 +447,7 @@ export default function LetterheadEditor({
             </div>
 
             {/* Ref & Date Strip (Used in both Letter & Quotation) */}
-            <div className="print:mt-[36mm] mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50/90 px-3.5 py-1.5 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700">
+            <div className="print:mt-[36mm] mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50/90 px-3.5 py-1.5 border border-slate-200/80 print:border-0 print:bg-transparent print:px-0 text-xs sm:text-sm font-semibold text-slate-700">
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">Ref:</span>
                 <input
@@ -420,9 +455,10 @@ export default function LetterheadEditor({
                   onChange={(e) => setRefNo(e.target.value)}
                   className="w-40 rounded border border-slate-200 bg-white px-2 py-0.5 font-bold text-slate-900"
                 />
+                <span className="print-only-inline font-bold text-slate-900">
+                  {refNo}
+                </span>
               </div>
-
-              
 
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-500">Date:</span>
@@ -432,12 +468,16 @@ export default function LetterheadEditor({
                   onChange={(e) => setDocDate(e.target.value)}
                   className="rounded border border-slate-200 bg-white px-2 py-0.5 font-bold text-slate-900"
                 />
+                <span className="print-only-inline font-bold text-slate-900">
+                  {docDate}
+                </span>
               </div>
             </div>
 
             {/* Recipient & Subject (Shown ONLY in Letter Mode) */}
             {editorMode === "letter" && (
-              <div className="mt-4 mb-5 space-y-3">
+              <div className="mt-4 mb-5 space-y-3 print:mt-3 print:mb-4">
+                {/* Recipient: Screen input only; no placeholder in print */}
                 <textarea
                   rows={3}
                   placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
@@ -445,6 +485,13 @@ export default function LetterheadEditor({
                   onChange={(e) => setRecipient(e.target.value)}
                   className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
                 />
+                {recipient.trim() && (
+                  <p className="print-only-block whitespace-pre-line text-sm leading-snug text-slate-800">
+                    {recipient}
+                  </p>
+                )}
+
+                {/* Subject: Keep design in print, hide input box */}
                 <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
                   <span className="text-sm font-black text-slate-900">Subject:</span>
                   <input
@@ -453,6 +500,11 @@ export default function LetterheadEditor({
                     onChange={(e) => setSubject(e.target.value)}
                     className="flex-1 rounded-lg border border-slate-200/90 bg-transparent px-2 py-1 text-sm font-bold text-slate-900"
                   />
+                  {subject.trim() && (
+                    <span className="print-only-inline text-sm font-bold text-slate-900">
+                      {subject}
+                    </span>
+                  )}
                 </div>
               </div>
             )}
