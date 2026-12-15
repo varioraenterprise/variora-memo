@@ -476,24 +476,24 @@ export default function LetterheadEditor({
 
             {/* Recipient & Subject (Shown ONLY in Letter Mode) */}
             {editorMode === "letter" && (
-              <div className="mt-4 mb-5 space-y-3 print:mt-3 print:mb-4">
-                {/* Recipient: Screen input; reserved space in print for pre-printed letterhead */}
-                <textarea
-                  rows={3}
-                  placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
-                  value={recipient}
-                  onChange={(e) => setRecipient(e.target.value)}
-                  className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
-                />
-                {recipient.trim() ? (
-                  <p className="print-only-block whitespace-pre-line text-sm leading-snug text-slate-800">
-                    {recipient}
-                  </p>
-                ) : (
-                  <div className="print-only-block h-16" aria-hidden="true" />
-                )}
+              <div className="mt-4 mb-6 print:mt-4 print:mb-6">
+                <div className="mb-5 pb-2 print:mb-6 print:pb-3">
+                  <textarea
+                    rows={3}
+                    placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
+                    value={recipient}
+                    onChange={(e) => setRecipient(e.target.value)}
+                    className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-relaxed text-slate-800"
+                  />
+                  {recipient.trim() ? (
+                    <p className="print-only-block whitespace-pre-line text-sm leading-relaxed text-slate-800">
+                      {recipient}
+                    </p>
+                  ) : (
+                    <div className="print-only-block h-20" aria-hidden="true" />
+                  )}
+                </div>
 
-                {/* Subject: Keep design in print, hide input box */}
                 <div className="flex items-center gap-2 border-l-4 border-amber-600 pl-2.5">
                   <span className="text-sm font-black text-slate-900">Subject:</span>
                   <input
