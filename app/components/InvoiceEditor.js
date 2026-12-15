@@ -418,11 +418,11 @@ export default function InvoiceEditor({
                     <p className="text-sm font-bold text-slate-900">{customerName}</p>
                   )}
                   {customerPhone && (
-                    <p className="font-semibold text-slate-800">Phone: {customerPhone}</p>
+                    <p className="font-bold text-slate-900">Phone: {customerPhone}</p>
                   )}
                 </div>
                 {customerAddress && (
-                  <p className="text-slate-700">Address: {customerAddress}</p>
+                  <p className="font-bold text-slate-900">Address: {customerAddress}</p>
                 )}
               </div>
             </div>
