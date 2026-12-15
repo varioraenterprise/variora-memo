@@ -477,7 +477,7 @@ export default function LetterheadEditor({
             {/* Recipient & Subject (Shown ONLY in Letter Mode) */}
             {editorMode === "letter" && (
               <div className="mt-4 mb-5 space-y-3 print:mt-3 print:mb-4">
-                {/* Recipient: Screen input only; no placeholder in print */}
+                {/* Recipient: Screen input; reserved space in print for pre-printed letterhead */}
                 <textarea
                   rows={3}
                   placeholder={"To,\nThe Manager / Concerned Authority\nOrganization Name & Address"}
@@ -485,10 +485,12 @@ export default function LetterheadEditor({
                   onChange={(e) => setRecipient(e.target.value)}
                   className="w-full rounded-lg border border-slate-200/90 bg-transparent p-2 text-sm leading-snug text-slate-800"
                 />
-                {recipient.trim() && (
+                {recipient.trim() ? (
                   <p className="print-only-block whitespace-pre-line text-sm leading-snug text-slate-800">
                     {recipient}
                   </p>
+                ) : (
+                  <div className="print-only-block h-16" aria-hidden="true" />
                 )}
 
                 {/* Subject: Keep design in print, hide input box */}
