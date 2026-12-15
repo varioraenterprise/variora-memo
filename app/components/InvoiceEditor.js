@@ -172,6 +172,11 @@ export default function InvoiceEditor({
             margin: 8mm;
           }
 
+          * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+
           .no-print,
           .screen-only-box,
           input,
@@ -206,23 +211,34 @@ export default function InvoiceEditor({
           }
 
           .customer-box {
-            border: none !important;
-            background: transparent !important;
-            padding: 0 !important;
+            border: 1px solid #e2e8f0 !important;
+            background-color: #f8fafc !important;
+            border-radius: 12px !important;
+            padding: 12px 14px !important;
           }
 
           .total-box {
-            border: none !important;
-            background: transparent !important;
-            padding: 4px 0 !important;
+            border: 1px solid #e2e8f0 !important;
+            background-color: #f8fafc !important;
+            border-radius: 12px !important;
+            padding: 10px 16px !important;
             max-width: 340px !important;
           }
 
+          .invoice-table {
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 8px !important;
+            overflow: hidden !important;
+          }
+
           .invoice-table th {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
-            border-top: 1px solid #0f172a !important;
-            border-bottom: 1px solid #0f172a !important;
+            background-color: #0f172a !important;
+            color: #ffffff !important;
+          }
+
+          .invoice-table td {
+            border-bottom: 1px solid #e2e8f0 !important;
+            vertical-align: top !important;
           }
 
           .bottom-section {
@@ -395,13 +411,19 @@ export default function InvoiceEditor({
                 />
               </div>
 
-              {/* Print Plain Text */}
-              <div className="print-only-block space-y-0.5 text-xs text-slate-800 border-b border-slate-200 pb-2">
-                {customerName && (
-                  <p className="text-sm font-bold text-slate-900">{customerName}</p>
+              {/* Print Plain Text Inside Same Styled Box */}
+              <div className="print-only-block space-y-1 text-xs text-slate-800">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  {customerName && (
+                    <p className="text-sm font-bold text-slate-900">{customerName}</p>
+                  )}
+                  {customerPhone && (
+                    <p className="font-semibold text-slate-800">Phone: {customerPhone}</p>
+                  )}
+                </div>
+                {customerAddress && (
+                  <p className="text-slate-700">Address: {customerAddress}</p>
                 )}
-                {customerPhone && <p>Phone: {customerPhone}</p>}
-                {customerAddress && <p>Address: {customerAddress}</p>}
               </div>
             </div>
 
@@ -417,7 +439,9 @@ export default function InvoiceEditor({
                         <th className="px-2 py-2 w-24">Warranty</th>
                       </>
                     )}
-                    <th className="px-2 py-2 w-14 text-center">Qty</th>
+                    <th className={`px-2 py-2 w-14 text-center ${isChallan ? "rounded-tr-lg" : ""}`}>
+                      Qty
+                    </th>
                     {!isChallan && (
                       <>
                         <th className="px-2 py-2 w-24 text-right">Unit Price (BDT)</th>
@@ -435,20 +459,20 @@ export default function InvoiceEditor({
                       <td className="px-2.5 py-2 font-semibold text-slate-500">
                         {idx + 1}
                       </td>
-                      <td className="px-2 py-1.5">
+                      <td className="px-2.5 py-2">
                         <input
                           placeholder="Product name & model"
                           value={item.name}
                           onChange={(e) => updateItem(idx, "name", e.target.value)}
                           className="w-full rounded border border-slate-200 px-2 py-1 text-xs sm:text-sm font-medium"
                         />
-                        <span className="print-only-inline text-xs sm:text-sm font-medium text-slate-900">
+                        <span className="print-only-block whitespace-normal break-words text-xs sm:text-sm font-medium text-slate-900">
                           {item.name}
                         </span>
                       </td>
                       {brand.hasSerialWarranty && (
                         <>
-                          <td className="px-1.5 py-1.5">
+                          <td className="px-2 py-2">
                             <input
                               placeholder="S/N"
                               value={item.serial}
@@ -457,11 +481,11 @@ export default function InvoiceEditor({
                               }
                               className="w-full rounded border border-slate-200 px-1.5 py-1 text-xs font-mono"
                             />
-                            <span className="print-only-inline text-xs font-mono text-slate-800">
+                            <span className="print-only-block whitespace-normal break-all text-xs font-mono text-slate-800">
                               {item.serial}
                             </span>
                           </td>
-                          <td className="px-1.5 py-1.5">
+                          <td className="px-2 py-2">
                             <input
                               placeholder="e.g. 1 Year"
                               value={item.warranty}
@@ -470,13 +494,13 @@ export default function InvoiceEditor({
                               }
                               className="w-full rounded border border-slate-200 px-1.5 py-1 text-xs"
                             />
-                            <span className="print-only-inline text-xs text-slate-800">
+                            <span className="print-only-block whitespace-normal text-xs text-slate-800">
                               {item.warranty}
                             </span>
                           </td>
                         </>
                       )}
-                      <td className="px-1.5 py-1.5 text-center">
+                      <td className="px-2 py-2 text-center">
                         <input
                           type="number"
                           min="1"
@@ -490,7 +514,7 @@ export default function InvoiceEditor({
                       </td>
                       {!isChallan && (
                         <>
-                          <td className="px-1.5 py-1.5 text-right">
+                          <td className="px-2 py-2 text-right">
                             <input
                               type="number"
                               min="0"
