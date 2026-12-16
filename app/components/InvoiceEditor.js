@@ -85,6 +85,9 @@ export default function InvoiceEditor({
   const [docDate, setDocDate] = useState(
     initialRecord?.doc_date || new Date().toISOString().slice(0, 10)
   );
+  const [paymentMethod, setPaymentMethod] = useState(
+    initialRecord?.payment_method || "Cash"
+  );
   const [customerName, setCustomerName] = useState(
     initialRecord?.customer_name || ""
   );
@@ -139,6 +142,7 @@ export default function InvoiceEditor({
       doc_type: docType,
       doc_number: docNumber,
       doc_date: docDate,
+      payment_method: paymentMethod,
       customer_name: customerName,
       customer_phone: customerPhone,
       customer_address: customerAddress,
@@ -380,6 +384,21 @@ export default function InvoiceEditor({
                     />
                     <span className="print-only-inline font-semibold text-slate-800">
                       {docDate}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-end gap-1">
+                    <span className="font-semibold text-slate-500">Pay:</span>
+                    <select
+                      value={paymentMethod}
+                      onChange={(e) => setPaymentMethod(e.target.value)}
+                      className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-right font-semibold text-slate-800"
+                    >
+                      <option value="Cash">Cash</option>
+                      <option value="Bank">Bank</option>
+                      <option value="bKash">bKash</option>
+                    </select>
+                    <span className="print-only-inline font-semibold text-slate-800">
+                      {paymentMethod}
                     </span>
                   </div>
                 </div>
