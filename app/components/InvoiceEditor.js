@@ -387,7 +387,7 @@ export default function InvoiceEditor({
                     </span>
                   </div>
                   <div className="flex items-center justify-end gap-1">
-                    <span className="font-semibold text-slate-500">Pay:</span>
+                    <span className="font-semibold text-slate-500">Payment Method:</span>
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
