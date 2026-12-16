@@ -69,8 +69,10 @@
           }
 
           .invoice-table th {
-            background-color: #0f172a !important;
-            color: #ffffff !important;
+            background-color: #e2e8f0 !important;
+            color: #0f172a !important;
+            border-top: 1px solid #cbd5e1 !important;
+            border-bottom: 1px solid #94a3b8 !important;
           }
 
           .invoice-table td {
